@@ -1,0 +1,18 @@
+{
+  "name": "systemd-webui",
+  "version": "1.0.0",
+  "description": "Web UI for systemd service management",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.17.3",
+    "ws": "^7.5.9",
+    "multer": "^1.4.4"
+  },
+  "keywords": ["systemd", "web-ui", "service-management"],
+  "author": "",
+  "license": "MIT"
+}

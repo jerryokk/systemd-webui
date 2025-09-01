@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SystemD 管理界面</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-title">
+                <div class="header-icon">⚙️</div>
+                <h1>SystemD 管理界面</h1>
+            </div>
+            <div class="header-actions">
+                <button id="refreshBtn" class="btn btn-primary">🔄 刷新</button>
+                <button id="createServiceBtn" class="btn btn-success">➕ 创建服务</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="controls">
+            <div class="search-section">
+                <input type="text" id="searchInput" placeholder="搜索服务..." class="search-input">
+                <button id="searchBtn" class="btn btn-primary">搜索</button>
+            </div>
+            
+            <div class="pagination-info">
+                <span id="paginationInfo">加载中...</span>
+            </div>
+        </div>
+
+        <div class="services-table-container">
+            <table id="servicesTable" class="services-table">
+                <thead>
+                    <tr>
+                        <th>服务名称</th>
+                        <th>加载状态</th>
+                        <th>活跃状态</th>
+                        <th>子状态</th>
+                        <th>描述</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="servicesTableBody">
+                    <tr>
+                        <td colspan="6" class="loading">加载服务中...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <button id="firstPageBtn" class="btn btn-secondary" disabled>⏮️ 首页</button>
+            <button id="prevPageBtn" class="btn btn-secondary" disabled>⬅️ 上一页</button>
+            <span id="pageInfo" class="page-info">第 1 页</span>
+            <button id="nextPageBtn" class="btn btn-secondary">下一页 ➡️</button>
+            <button id="lastPageBtn" class="btn btn-secondary">末页 ⏭️</button>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">服务详情</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="serviceStatus" class="service-status"></div>
+                <div class="service-actions">
+                    <button id="startBtn" class="btn btn-success">启动</button>
+                    <button id="stopBtn" class="btn btn-danger">停止</button>
+                    <button id="restartBtn" class="btn btn-warning">重启</button>
+                    <button id="enableBtn" class="btn btn-primary">启用</button>
+                    <button id="disableBtn" class="btn btn-secondary">禁用</button>
+                    <button id="editConfigBtn" class="btn btn-info">编辑配置</button>
+                </div>
+                <div class="logs-section">
+                    <div class="logs-controls">
+                        <h3>日志</h3>
+                        <div class="logs-control-group">
+                            <select id="logLines" class="form-control">
+                                <option value="50">最近 50 行</option>
+                                <option value="100" selected>最近 100 行</option>
+                                <option value="200">最近 200 行</option>
+                                <option value="500">最近 500 行</option>
+                            </select>
+                            <button id="loadLogsBtn" class="btn btn-info">🔄 刷新日志</button>
+                        </div>
+                    </div>
+                    <pre id="serviceLogs" class="logs-container"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="createServiceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>创建新服务</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="createServiceForm">
+                    <div class="form-group">
+                        <label for="newServiceName">服务名称:</label>
+                        <input type="text" id="newServiceName" name="serviceName" required class="form-control" placeholder="my-service">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>服务定义:</label>
+                        <div class="form-options">
+                            <label class="radio-label">
+                                <input type="radio" name="inputType" value="text" checked> 文本输入
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="inputType" value="file"> 上传文件
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div id="textInput" class="form-group">
+                        <label for="serviceContent">服务内容:</label>
+                        <textarea id="serviceContent" name="serviceContent" rows="15" class="form-control">[Unit]
+Description=我的服务
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/myapp
+ExecStart=/opt/myapp/start.sh
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+KillMode=process
+LimitCORE=infinity
+
+[Install]
+WantedBy=multi-user.target</textarea>
+                    </div>
+                    
+                    <div id="fileInput" class="form-group" style="display: none;">
+                        <label for="serviceFile">上传服务文件:</label>
+                        <input type="file" id="serviceFile" name="serviceFile" accept=".service" class="form-control">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">创建服务</button>
+                        <button type="button" id="cancelCreateBtn" class="btn btn-secondary">取消</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="editConfigModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="editConfigModalTitle">编辑服务配置</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="configFileInfo" class="config-file-info"></div>
+                <form id="editConfigForm">
+                    <div class="form-group">
+                        <label for="configContent">服务配置文件内容:</label>
+                        <textarea id="configContent" name="configContent" rows="20" class="form-control"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">保存配置</button>
+                        <button type="button" id="cancelEditBtn" class="btn btn-secondary">取消</button>
+                        <button type="button" id="reloadConfigBtn" class="btn btn-warning">重新加载</button>
+                        <button type="button" id="deleteServiceBtn" class="btn btn-danger">删除服务</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除确认模态框 -->
+    <div id="deleteConfirmModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>确认删除服务</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="delete-warning">
+                    <p><strong>警告：</strong>此操作将永久删除服务配置文件！</p>
+                    <p>服务名称：<span id="deleteServiceName" class="service-name-highlight"></span></p>
+                    <p>文件路径：<span id="deleteServicePath"></span></p>
+                    <br>
+                    <p>删除操作将执行以下步骤：</p>
+                    <ul>
+                        <li>停止正在运行的服务</li>
+                        <li>禁用服务自启动</li>
+                        <li>备份并删除配置文件</li>
+                        <li>重新加载 systemd 配置</li>
+                        <li>清除服务运行状态记录</li>
+                    </ul>
+                    <br>
+                    <p><strong>此操作不可逆，请确认是否继续？</strong></p>
+                </div>
+                
+                <div class="form-actions">
+                    <button id="confirmDeleteBtn" class="btn btn-danger">确认删除</button>
+                    <button id="cancelDeleteBtn" class="btn btn-secondary">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- URL 操作确认模态框 -->
+    <div id="urlActionModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2 id="urlActionTitle">确认操作</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="config-file-info">
+                    <p id="urlActionMessage">确认要执行此操作吗？</p>
+                </div>
+                
+                <div class="form-actions">
+                    <button id="confirmUrlActionBtn" class="btn btn-primary">确认</button>
+                    <button id="cancelUrlActionBtn" class="btn btn-secondary">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

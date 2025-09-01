@@ -1,0 +1,908 @@
+:root {
+    --primary-color: #6366f1;
+    --primary-hover: #5b5cf6;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #06b6d4;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --white: #ffffff;
+    --border-radius: 12px;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--gray-50);
+    color: var(--gray-900);
+    line-height: 1.6;
+}
+
+/* 现代化头部 */
+header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #8b5cf6 100%);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    box-shadow: var(--shadow-lg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.header-title h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+.header-icon {
+    width: 2rem;
+    height: 2rem;
+    background: var(--white);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-size: 1.25rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* 主要内容区域 */
+main {
+    max-width: 1400px;
+    margin: 1.5rem auto;
+    padding: 0 1.5rem;
+}
+
+/* 现代化卡片设计 */
+.card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.card-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--gray-200);
+    background: var(--gray-50);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* 控制面板 */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+}
+
+.search-section {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex: 1;
+    min-width: 300px;
+}
+
+.search-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    background: var(--white);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.1);
+}
+
+.pagination-info {
+    color: var(--gray-600);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* 现代化按钮 */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-success {
+    background: var(--success-color);
+    color: var(--white);
+}
+
+.btn-success:hover {
+    background: #059669;
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: var(--white);
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+}
+
+.btn-warning {
+    background: var(--warning-color);
+    color: var(--white);
+}
+
+.btn-warning:hover {
+    background: #d97706;
+}
+
+.btn-info {
+    background: var(--info-color);
+    color: var(--white);
+}
+
+.btn-info:hover {
+    background: #0891b2;
+}
+
+.btn-secondary {
+    background: var(--gray-200);
+    color: var(--gray-700);
+}
+
+.btn-secondary:hover {
+    background: var(--gray-300);
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+}
+
+/* 现代化表格 */
+.services-table-container {
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+}
+
+.services-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+}
+
+.services-table th {
+    background: var(--gray-50);
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--gray-700);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--gray-200);
+    position: sticky;
+    top: 0;
+}
+
+.services-table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 0.875rem;
+}
+
+.services-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.services-table tbody tr:hover {
+    background: var(--gray-50);
+}
+
+.service-name {
+    font-weight: 600;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.service-name:hover {
+    color: var(--primary-hover);
+}
+
+/* 状态指示器 */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-active {
+    background: rgb(16 185 129 / 0.1);
+    color: var(--success-color);
+}
+
+.status-inactive {
+    background: rgb(107 114 128 / 0.1);
+    color: var(--gray-500);
+}
+
+.status-failed {
+    background: rgb(239 68 68 / 0.1);
+    color: var(--danger-color);
+}
+
+.status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* 操作按钮 */
+.actions {
+    display: flex;
+    gap: 0.25rem;
+    min-width: 200px;
+}
+
+/* 分页 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+    flex-wrap: wrap;
+}
+
+.page-info {
+    font-weight: 600;
+    color: var(--gray-700);
+    padding: 0 1rem;
+    white-space: nowrap;
+}
+
+/* 分页按钮样式优化 */
+.pagination .btn {
+    min-width: auto;
+    padding: 0.5rem 1rem;
+    font-size: 0.8125rem;
+}
+
+@media (max-width: 480px) {
+    .pagination {
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    
+    .pagination .btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+    }
+    
+    .page-info {
+        padding: 0 0.5rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* 现代化模态框 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-content {
+    background: var(--white);
+    margin: 3% auto;
+    border-radius: var(--border-radius);
+    width: 95%;
+    max-width: 1200px;
+    max-height: 95vh;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.3s ease;
+}
+
+.modal-header {
+    padding: 1.5rem 2rem;
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gray-900);
+}
+
+.close {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--gray-200);
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.close:hover {
+    background: var(--gray-300);
+    color: var(--gray-700);
+}
+
+.modal-body {
+    padding: 2rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* 服务状态和信息 */
+.service-status {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    max-height: 300px;
+    overflow-y: auto;
+    border-left: 4px solid var(--primary-color);
+}
+
+.service-status pre {
+    margin: 0;
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    color: var(--gray-700);
+}
+
+.service-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+/* 日志区域 */
+.logs-section {
+    margin-top: 2rem;
+}
+
+.logs-controls {
+    margin-bottom: 1rem;
+}
+
+.logs-controls h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: 0.75rem;
+}
+
+.logs-control-group {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.logs-control-group select {
+    flex: 0 0 auto;
+    width: 150px;
+}
+
+.logs-container {
+    background: var(--gray-900);
+    color: #e5e7eb;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    max-height: 500px;
+    overflow-y: auto;
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    border: 1px solid var(--gray-200);
+}
+
+/* 表单元素 */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    font-size: 0.875rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    background: var(--white);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgb(99 102 241 / 0.1);
+}
+
+textarea.form-control {
+    resize: vertical;
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* 文件信息 */
+.config-file-info {
+    background: rgb(6 182 212 / 0.1);
+    border: 1px solid rgb(6 182 212 / 0.2);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--info-color);
+    font-size: 0.875rem;
+    color: var(--gray-700);
+}
+
+.config-file-info.readonly {
+    background: rgb(245 158 11 / 0.1);
+    border-color: rgb(245 158 11 / 0.2);
+    border-left-color: var(--warning-color);
+}
+
+/* 删除警告 */
+.delete-warning {
+    background: rgb(239 68 68 / 0.1);
+    border: 1px solid rgb(239 68 68 / 0.2);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #991b1b;
+    border-left: 4px solid var(--danger-color);
+}
+
+.delete-warning ul {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+}
+
+.delete-warning li {
+    margin: 0.5rem 0;
+}
+
+.service-name-highlight {
+    font-weight: 700;
+    color: var(--danger-color);
+    background: var(--white);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+}
+
+/* 表单操作 */
+.form-options {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--gray-200);
+    flex-wrap: wrap;
+}
+
+/* 通知 */
+.notification {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    padding: 1rem 1.5rem;
+    border-radius: var(--border-radius);
+    color: var(--white);
+    font-weight: 600;
+    z-index: 2000;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    box-shadow: var(--shadow-lg);
+    max-width: 400px;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    background: var(--success-color);
+}
+
+.notification.error {
+    background: var(--danger-color);
+}
+
+.notification.info {
+    background: var(--info-color);
+}
+
+/* 加载状态 */
+.loading {
+    text-align: center;
+    padding: 3rem;
+    color: var(--gray-500);
+    font-style: italic;
+}
+
+/* 禁用背景滚动 */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    header {
+        padding: 0.5rem 1rem;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        gap: 0.75rem;
+        text-align: center;
+    }
+    
+    .header-title h1 {
+        font-size: 1.25rem;
+    }
+    
+    .header-icon {
+        width: 1.75rem;
+        height: 1.75rem;
+        font-size: 1rem;
+    }
+    
+    main {
+        margin: 1rem auto;
+        padding: 0 1rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-section {
+        flex-direction: column;
+        min-width: auto;
+    }
+    
+    .services-table-container {
+        overflow-x: auto;
+    }
+    
+    .services-table {
+        min-width: 800px;
+    }
+    
+    .service-actions {
+        flex-direction: column;
+    }
+    
+    .actions {
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: auto;
+    }
+    
+    .logs-control-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+    
+    .logs-control-group select {
+        width: 100%;
+    }
+    
+    .modal-content {
+        width: 98%;
+        margin: 1% auto;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .notification {
+        right: 1rem;
+        left: 1rem;
+        max-width: none;
+        transform: translateY(-100px);
+    }
+    
+    .notification.show {
+        transform: translateY(0);
+    }
+}
+
+/* 暗色主题适配 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* 暗色主题背景色 - 从最暗到最亮 */
+        --gray-50: #09090b;   /* 最暗背景 */
+        --gray-100: #18181b;  /* 次暗背景 */
+        --gray-200: #27272a;  /* 卡片背景 */
+        --gray-300: #3f3f46;  /* 边框色 */
+        --gray-400: #52525b;  /* 分割线 */
+        --gray-500: #71717a;  /* 辅助文字 */
+        --gray-600: #a1a1aa;  /* 次要文字 */
+        --gray-700: #d4d4d8;  /* 主要文字 */
+        --gray-800: #e4e4e7;  /* 标题文字 */
+        --gray-900: #fafafa;  /* 最亮文字 */
+        --white: #18181b;     /* 主要背景色 */
+        
+        /* 暗色主题专用颜色调整 */
+        --primary-color: #8b5cf6;
+        --primary-hover: #a78bfa;
+        --success-color: #34d399;
+        --danger-color: #f87171;
+        --warning-color: #fbbf24;
+        --info-color: #60a5fa;
+    }
+    
+    /* 暗色主题下的特殊处理 */
+    .logs-container {
+        background: var(--gray-100);
+        color: var(--gray-700);
+        border: 1px solid var(--gray-300);
+    }
+    
+    .service-status pre {
+        color: var(--gray-700);
+    }
+    
+    /* 暗色主题下的输入框样式 */
+    .form-control {
+        background: var(--gray-200);
+        color: var(--gray-700);
+        border-color: var(--gray-300);
+    }
+    
+    .form-control:focus {
+        background: var(--gray-200);
+        border-color: var(--primary-color);
+    }
+    
+    /* 暗色主题下的搜索框 */
+    .search-input {
+        background: var(--gray-200);
+        color: var(--gray-700);
+        border-color: var(--gray-300);
+    }
+    
+    .search-input:focus {
+        background: var(--gray-200);
+        border-color: var(--primary-color);
+    }
+    
+    /* 暗色主题下的表格样式 */
+    .services-table th {
+        background: var(--gray-100);
+        color: var(--gray-700);
+        border-bottom-color: var(--gray-300);
+    }
+    
+    .services-table td {
+        border-bottom-color: var(--gray-300);
+        color: var(--gray-600);
+    }
+    
+    .services-table tbody tr:hover {
+        background: var(--gray-100);
+    }
+    
+    /* 暗色主题下的通知样式 */
+    .config-file-info {
+        background: rgba(96 165 250 / 0.15);
+        border-color: rgba(96 165 250 / 0.3);
+        color: var(--gray-600);
+    }
+    
+    .config-file-info.readonly {
+        background: rgba(251 191 36 / 0.15);
+        border-color: rgba(251 191 36 / 0.3);
+    }
+    
+    .delete-warning {
+        background: rgba(248 113 113 / 0.15);
+        border-color: rgba(248 113 113 / 0.3);
+        color: #fca5a5;
+    }
+    
+    /* 暗色主题下的按钮调整 */
+    .btn-secondary {
+        background: var(--gray-300);
+        color: var(--gray-700);
+    }
+    
+    .btn-secondary:hover {
+        background: var(--gray-400);
+        color: var(--gray-800);
+    }
+    
+    /* 暗色主题下的关闭按钮 */
+    .close {
+        background: var(--gray-300);
+        color: var(--gray-600);
+    }
+    
+    .close:hover {
+        background: var(--gray-400);
+        color: var(--gray-700);
+    }
+}
